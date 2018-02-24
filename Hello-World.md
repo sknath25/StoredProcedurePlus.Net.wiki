@@ -29,7 +29,6 @@ public class SpHelloWorldParams
     {
         protected override void Setup(ProcedureConfiguration<SpHelloWorldParams> configuration)
         {
-            configuration.Input.Maps(v => v.MyName);
             configuration.Input.Maps(v => v.MyMessage).Out();
         }
     }
@@ -38,9 +37,10 @@ public class SpHelloWorldParams
 ```sh
 SpHelloWorldParams param = new SpHelloWorldParams()
 {
-    MyName = "Your name"
+    MyName = "<Your name>"
 };
 SpHelloWorld sp = new SpHelloWorld();
 sp.Execute(param);
 string msg = param.MyMessage; // The out parameters will be set in the mapped property and can be used from here.
 ```  
+The variable "msg" now should have the value "Hello world <Your name>". 
