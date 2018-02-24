@@ -43,4 +43,7 @@ SpHelloWorld sp = new SpHelloWorld();
 sp.Execute(param);
 string msg = param.MyMessage; // The out parameters will be set in the mapped property and can be used from here.
 ```  
-The variable "msg" now should have the value "Hello world <Your name>". 
+The variable "msg" now should have the value 
+```sh
+"Hello world <Your name>". 
+```  
