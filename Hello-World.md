@@ -40,7 +40,7 @@ public class SpHelloWorld : StoredProcedureManager<SpHelloWorldParams>
 }
 ``` 
 
-5. Thats it then. You are good to go. Whenever and where ever you need to cal the stored procedure just call its Execute method and it will take care of everything for you.
+5. Thats it then. You are good to go. Whenever and wherever you need to call the stored procedure, just call it's Execute method and it will take care of everything for you.
 ```sh
 SpHelloWorldParams param = new SpHelloWorldParams()
 {
@@ -57,7 +57,7 @@ The variable "msg" now should have the value
 ```  
 
 ## Stored procedure returning results
-The example shown above was not returning any result sets. But in reality most of the time  we had to work with stored procedures returning different types of results like a scalar value or one or many table of results. In this section we will be going through very basic examples of such scenarios.
+The example shown above was not returning any result sets. But in reality most of the time we had to work with stored procedures returning different types of results like a scalar value or one or many table of results. In this section we will be going through very basic examples of such scenarios.
 ### Scalar procedures 
 Lets now have a stored procedure that do return scalar string value ( It could be anything string was taken arbitrarily.)
 
