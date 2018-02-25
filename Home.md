@@ -20,11 +20,11 @@ Next is going back to ADO.NET. It's the most mature light weight and stable libr
 
 So, we have started working on StoredPrecurePlus.Net. Its uses ADO.NET inside and have some very attractive Entity framework like features minus the bulk of it.
 
-The concept is every class will be representing the stored procedures in the database and just create an object of it and fire to actually trigger the stored procedures in database. It will manages the rest if configured properly.
+The concept is every class will be representing the stored procedures in the database and just create an object of it and fire to actually trigger the stored procedures in database. It will manage the rest if configured properly.
 
 ### Unit testing
 
-Mocking database operations is unit tests are difficult if not sort of confusing. StoredProcedurePlus.Net comes with its own inbuilt mocking infrastructure enabling passionate coders to mock & validate the very atomic level of database operations without using any database at all. Because we Too wanted to write bug free robust codes so its here. Tried to reduce the pain as much as possible.     
+Mocking database operations in unit tests are difficult if not sort of confusing. StoredProcedurePlus.Net comes with its own inbuilt mocking infrastructure enabling passionate coders to mock & validate the very atomic level of database operations without using any database at all. Because we Too wanted to write bug free robust codes so its here. Tried to reduce the pain as much as possible.     
 
 
 ***
