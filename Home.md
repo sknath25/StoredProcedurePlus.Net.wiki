@@ -20,7 +20,7 @@ Next is going back to ADO.NET. It's the most mature light weight and stable libr
 
 So, we have started working on StoredPrecurePlus.Net. Its uses ADO.NET inside and have some very attractive Entity framework like features minus the bulk & runtime overhead of it.
 
-The concept is every class will be representing the stored procedures in the database and just each object of such classes will be actually triggering the stored procedures in database. It will manage the rest of connection,command and parameters all by itself, if configured properly off course.
+The concept is every class will be representing the stored procedures in the database and just each object of such classes will be actually triggering the stored procedures in database. It will be managing the rest of headaches for you like connections, transactions, commands and parameters all by itself, if configured properly off course.
 
 ### Unit testing
 
