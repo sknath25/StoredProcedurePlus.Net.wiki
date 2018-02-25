@@ -29,7 +29,7 @@ public class SpHelloWorldParams
 }   
 ```
 
-4. Create the class which will be representing the stored procedure in code. And implement the abstract setup method to configure the mappings.
+4. Create the class which will be representing the stored procedure in code and implement the abstract setup method to configure the mappings.
 ```sh
 public class SpHelloWorld : StoredProcedureManager<SpHelloWorldParams>
 {
@@ -83,7 +83,7 @@ public class SpHelloWorldScalarResult
 }   
 ```
 
-4. Like before, create the class which will be representing the stored procedure in code. And implement the abstract setup method to configure the mappings.
+4. Like before, create the class which will be representing the stored procedure in code and implement the abstract setup method to configure the mappings.
 ```sh
 public class SpHelloWorldScalar : StoredProcedureManager<SpHelloWorldParams>
 {
