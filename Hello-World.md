@@ -1,6 +1,6 @@
-## Cannot be more simpler than this 
+## Possible most basic 
 
-Here the very basic usages of the library will be demonstrated through the steps below.
+Here the very basic usages of the library will be demonstrated through the steps below. 
 
 1. Put the connection string in web.config file with the name "DbString".
 ```sh
