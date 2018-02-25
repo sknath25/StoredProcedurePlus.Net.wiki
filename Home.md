@@ -8,5 +8,18 @@ Just start with the samples provided below to start working stored procedures in
 2. [Hello World](https://github.com/sknath25/StoredProcedurePlus.Net/wiki/Hello-World)
 ***
 
-Note: _The library built in .Net framework 4.6.2. So the projects running .Net versions below would likely to have compatibility issues but then again you can always download the source code and try on your own to make it compatible to your version of .Net framework._
+## Motivation
+In everyday development of .Net projects/Application average developer like me used to face same kind of ADO.Net codes and almost every project's DAL layer. Writing such code every time is dumb, error prone, and absolutely not efficient in terms of productivity.
 
+Could use Entity Framework but its a huge overhead, bulky and slow for the countless features that wont even required operating through just stored procedures.
+
+Next is going back to ADO.NET. It's the most mature light weight and stable library to communicate with SQL server objects out there. but very generic thus offers speciality or advantage for Stored procedures. So how about mixing some qualities of Entity framework and ADO.NET to just enable some smart coding, dedicated to make life easy working with stored procedures.
+
+So, I have started working on StoredPrecurePlus.Net. Its uses ADO.NET inside and have some very attractive Entity framework like features minus the bulk of it.
+
+The concept is every class will be representing the stored procedures in the database and just create an object of it and fire to actually trigger the stored procedures in database. It will manages the rest if configured properly.
+
+
+***
+Note: _The library built in .Net framework 4.6.2. So the projects running .Net versions below would likely to have compatibility issues but then again you can always download the source code and try on your own to make it compatible to your version of .Net framework. (The code is not documented yet. We are working on it.)
+***
