@@ -4,7 +4,7 @@ Here the very basic usages of the library will be demonstrated through the steps
 
 1. Put the connection string in web.config file with the name "DbString".
 ```sh
-<add name="DbString" connectionString="Data Source=YourServerNameOrIp;Initial Catalog=YourDatabaseName;Integrated Security=True;" providerName="System.Data.SqlClient"/>
+<add name="DbString" connectionString="Data Source=<YourServerNameOrIp>;Initial Catalog=<YourDatabaseName>;Integrated Security=True;" providerName="System.Data.SqlClient"/>
 ```
 
 2. Create a basic sample stored procedure in your database.
