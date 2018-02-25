@@ -13,7 +13,7 @@ In everyday development of .Net projects/Application average developer like me u
 
 Could use Entity Framework but its a huge overhead, bulky and slow for the countless features that wont even required operating through just stored procedures.
 
-Next is going back to ADO.NET. It's the most mature light weight and stable library to communicate with SQL server objects out there. but very generic thus offers speciality or advantage for Stored procedures. So how about mixing some qualities of Entity framework and ADO.NET to just enable some smart coding, dedicated to make life easy working with stored procedures.
+Next is going back to ADO.NET. It's the most mature light weight and stable library to communicate with SQL server objects out there. but very generic thus offers no specialty or advantage for Stored procedures. So how about mixing some qualities of Entity framework and ADO.NET to just enable some smart coding, dedicated to make life easy working with stored procedures.
 
 So, I have started working on StoredPrecurePlus.Net. Its uses ADO.NET inside and have some very attractive Entity framework like features minus the bulk of it.
 
