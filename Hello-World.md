@@ -1,10 +1,12 @@
 ## Cannot be more simpler than this 
 
 Here the very basic usages of the library will be demonstrated through the steps below.
+
 1. Put the connection string in web.config file with the name "DbString".
 ```sh
 <add name="DbString" connectionString="Data Source=YourServerNameOrIp;Initial Catalog=YourDatabaseName;Integrated Security=True;" providerName="System.Data.SqlClient"/>
 ```
+
 2. Create a basic sample stored procedure in your database.
 ```sh
 CREATE PROCEDURE SpHelloWorld
@@ -17,6 +19,7 @@ BEGIN
 END
 GO
 ```
+
 3. Create a class which will represent the parameters of the stored procedures.
 ```sh
 public class SpHelloWorldParams
@@ -25,6 +28,7 @@ public class SpHelloWorldParams
     public string MyMessage { get; set; }
 }   
 ```
+
 4. Create the class which will be representing the stored procedure in code. And implement the abstract setup method to configure the mappings.
 ```sh
 public class SpHelloWorld : StoredProcedureManager<SpHelloWorldParams>
@@ -35,6 +39,7 @@ public class SpHelloWorld : StoredProcedureManager<SpHelloWorldParams>
     }
 }
 ``` 
+
 5. Thats it then. You are good to go. Whenever and where ever you need to cal the stored procedure just call its Execute method and it will take care of everything for you.
 ```sh
 SpHelloWorldParams param = new SpHelloWorldParams()
@@ -45,6 +50,7 @@ SpHelloWorld sp = new SpHelloWorld();
 sp.Execute(param);
 string msg = param.MyMessage; // The out parameters will be set in the mapped property and can be used from here.
 ```  
+
 The variable "msg" now should have the value 
 ```sh
 "Hello world <Your name>". 
@@ -54,6 +60,7 @@ The variable "msg" now should have the value
 The example shown above was not returning any result sets. But in reality most of the time  we had to work with stored procedures returning different types of results like a scalar value or one or many table of results. In this section we will be going through very basic examples of such scenarios.
 ### Scalar procedures 
 Lets now have a stored procedure that do return scalar string value ( It could be anything string was taken arbitrarily.)
+
 1. Create a basic sample stored procedure in your database.
 ```sh
 CREATE PROCEDURE SpHelloWorldScalar
@@ -66,7 +73,8 @@ BEGIN
     SELECT @MyMessage as MyMessage 
 END
 GO
-```  
+``` 
+ 
 3. Create a class which will represent the result of the stored procedures.
 ```sh
 public class SpHelloWorldScalarResult
@@ -76,7 +84,6 @@ public class SpHelloWorldScalarResult
 ```
 
 4. Like before, create the class which will be representing the stored procedure in code. And implement the abstract setup method to configure the mappings.
-(Note: In this stored procedure we have not changed the input parameter settings so the same parameter class would serve here as well.) 
 ```sh
 public class SpHelloWorldScalar : StoredProcedureManager<SpHelloWorldParams>
 {
@@ -87,6 +94,11 @@ public class SpHelloWorldScalar : StoredProcedureManager<SpHelloWorldParams>
     }
 }
 ```
+***
+Note: In this stored procedure we have not changed the input parameter settings so the same parameter class would serve here as well.
+***
+
+
 5. There you go, and nothing else now we can just execute the stored procedure and get the result as shown in the example below.
 ```sh
 SpHelloWorldParams param = new SpHelloWorldParams()
@@ -98,13 +110,17 @@ sp.Execute(param);
 List<SpHelloWorldScalarResult> resultset = sp.GetResult<SpHelloWorldScalarResult>().ToList();
 string scalar_return = resultset[0].MyMessage; 
 ``` 
+
 The variable "msg" now should have the value 
 ```sh
 "Hello world <Your name>". 
 ```  
+
 ## Table returning stored procedures
 Now, how about stored procedures returning table values! So describe such scenarios lets modify the stored procedure above and configure the stored procedure class accordingly to get heterogeneous values from database.
-1. Create stored procedure in your database. This procedure is same with previous one except now its returning a table named "[IrisInput]".   
+
+1. Create stored procedure in your database. This procedure is same with previous one except now its returning a table 
+named "[IrisInput]".   
 ```sh
 CREATE PROCEDURE [dbo].[SpHelloWorldQuery]
     @MyName varchar(100) = NULL, 
@@ -123,6 +139,7 @@ BEGIN
   FROM [IrisInput]
 END 
 ``` 
+
 2. Create a class which will represent the 2nd result of the stored procedures.
 ```sh
 public class SpHelloWorldQueryResult
@@ -135,6 +152,7 @@ public class SpHelloWorldQueryResult
     public string Species { get; set; }
 }  
 ```
+
 3. Create a class representing the stored procedure and configure it accordingly.
 ```sh
 public class SpHelloWorldQuery : StoredProcedureManager<SpHelloWorldParams>
@@ -152,7 +170,10 @@ public class SpHelloWorldQuery : StoredProcedureManager<SpHelloWorldParams>
     }
 }
 ``` 
+***
 Note: The .Net class property cannot have the "." in its name but the database table is returning have used such naming convention. No problem, we can also configure with such flexibility and in the example above its has been shown. Later, we will be providing many such features in advance section of the documentation. 
+***
+
 
 5. That is it then. Now, lets execute the Stored procedure and get the values from it. 
 ```sh
@@ -168,6 +189,7 @@ string scalar_return = resultset1[0].MyMessage;
 List<SpHelloWorldQueryResult> resultset2 = sp.GetResult<SpHelloWorldQueryResult>(1).ToList();
 
 ``` 
-The variable "resultset2 " now should have contained all records returned from stored procedure
+The variable "resultset2 " now should have contained all records returned from stored procedure.
+***
 NOTE: We have appended features starting from very basic examples. But, examples are independent. For example in the example above there is no need to have a scalar output or a out type parameter and can just return "resultset2" if that is intended. So, feel free to apply features as required.  
-
+***
