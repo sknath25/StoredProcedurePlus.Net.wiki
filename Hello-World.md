@@ -102,3 +102,72 @@ The variable "msg" now should have the value
 ```sh
 "Hello world <Your name>". 
 ```  
+## Table returning stored procedures
+Now, how about stored procedures returning table values! So describe such scenarios lets modify the stored procedure above and configure the stored procedure class accordingly to get heterogeneous values from database.
+1. Create stored procedure in your database. This procedure is same with previous one except now its returning a table named "[IrisInput]".   
+```sh
+CREATE PROCEDURE [dbo].[SpHelloWorldQuery]
+    @MyName varchar(100) = NULL, 
+    @MyMessage varchar(250) = NULL OUT
+AS
+BEGIN
+    SET NOCOUNT ON;
+    SET @MyMessage = 'Hello world ' + @MyName
+    SELECT @MyMessage as MyMessage
+	SELECT [Id]
+      ,[Sepal.Length]
+      ,[Sepal.Width]
+      ,[Petal.Length]
+      ,[Petal.Width]
+      ,[Species]
+  FROM [IrisInput]
+END 
+``` 
+2. Create a class which will represent the 2nd result of the stored procedures.
+```sh
+public class SpHelloWorldQueryResult
+{
+    public int Id { get; set; }
+    public double Sepal_Length { get; set; }
+    public double Sepal_Width { get; set; }
+    public double Petal_Length { get; set; }
+    public double Petal_Width { get; set; }
+    public string Species { get; set; }
+}  
+```
+3. Create a class representing the stored procedure and configure it accordingly.
+```sh
+public class SpHelloWorldQuery : StoredProcedureManager<SpHelloWorldParams>
+{
+    protected override void Setup(ProcedureConfiguration<SpHelloWorldParams> configuration)
+    {
+        configuration.ConnectionString = "Data Source=.;Initial Catalog=SQLML;Integrated Security=True;";
+        configuration.Input.Maps(v => v.MyMessage).Out();
+        configuration.CanReturnCollectionOf<SpHelloWorldScalarResult>();
+        var config = configuration.CanReturnCollectionOf<SpHelloWorldQueryResult>();
+        config.Maps(V => V.Petal_Length).HasParameterName("Petal.Length");
+        config.Maps(V => V.Petal_Width).HasParameterName("Petal.Width");
+        config.Maps(V => V.Sepal_Length).HasParameterName("Sepal.Length");
+        config.Maps(V => V.Sepal_Width).HasParameterName("Sepal.Width");
+    }
+}
+``` 
+Note: The .Net class property cannot have the "." in its name but the database table is returning have used such naming convention. No problem, we can also configure with such flexibility and in the example above its has been shown. Later, we will be providing many such features in advance section of the documentation. 
+
+5. That is it then. Now, lets execute the Stored procedure and get the values from it. 
+```sh
+SpHelloWorldParams param = new SpHelloWorldParams()
+{
+    MyName = "<your name>"
+};
+SpHelloWorldQuery sp = new SpHelloWorldQuery();
+sp.Execute(param);
+string outreturn = param.MyMessage;
+List<SpHelloWorldScalarResult> resultset1 = sp.GetResult<SpHelloWorldScalarResult>(0).ToList();
+string scalar_return = resultset1[0].MyMessage;
+List<SpHelloWorldQueryResult> resultset2 = sp.GetResult<SpHelloWorldQueryResult>(1).ToList();
+
+``` 
+The variable "resultset2 " now should have contained all records returned from stored procedure
+NOTE: We have appended features starting from very basic examples. But, examples are independent. For example in the example above there is no need to have a scalar output or a out type parameter and can just return "resultset2" if that is intended. So, feel free to apply features as required.  
+
