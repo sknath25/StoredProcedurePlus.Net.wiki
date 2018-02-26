@@ -1,4 +1,4 @@
-## Possible most basic 
+## Simple stored procedure call with no return ...
 
 Here the very basic usages of the library will be demonstrated through the steps below. 
 
@@ -56,7 +56,7 @@ The variable "msg" now should have the value
 "Hello world <Your name>". 
 ```  
 
-## Stored procedure returning results
+## Stored procedure returning results ...
 The example shown above was not returning any result sets. But in reality most of the time we had to work with stored procedures returning different types of results like a scalar value or one or many table of results. In this section we will be going through very basic examples of such scenarios.
 ### Scalar procedures 
 Lets now have a stored procedure that do return scalar string value ( It could be anything string was taken arbitrarily.)
