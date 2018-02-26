@@ -28,5 +28,5 @@ Mocking database operations in unit tests are difficult if not sort of confusing
 
 
 ***
-Note: The library built in .Net framework 4.6.2. So the projects running .Net versions below would likely to have compatibility issues but then again you can always download the source code and try on your own to make it compatible to your version of .Net framework. (The code is not documented yet. We are working on it.)
+Note: The library built in .Net framework 4.5. So the projects running .Net versions below would likely to have compatibility issues but then again you can always download the source code and try on your own to make it compatible to your version of .Net framework. (The code is not documented yet. We are working on it.)
 ***
