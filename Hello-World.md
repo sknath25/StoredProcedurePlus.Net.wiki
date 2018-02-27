@@ -6,6 +6,10 @@ Here the very basic usages of the library will be demonstrated through the steps
 ```sh
 <add name="DbString" connectionString="Data Source=<YourServerNameOrIp>;Initial Catalog=<YourDatabaseName>;Integrated Security=True;" providerName="System.Data.SqlClient"/>
 ```
+***
+Note: "DbString" is the default. You can also have your own connection string name or the the connection string itself can be set into it. Advance section will be having details for it. 
+***
+
 
 2. Create a basic sample stored procedure in your database.
 ```sh
@@ -40,7 +44,7 @@ public class SpHelloWorld : StoredProcedureManager<SpHelloWorldParams>
 }
 ```
 ***
-Note: As long as the class name "SpHelloWorld" matches with the stored procedure name, there is no need to set the procedure name. Else, you can also set the entire connection string or the name by which it will be picked up from .config files. Advance section will be covering those details. 
+Note: As long as the class name "SpHelloWorld" matches with the stored procedure name, there is no need to set the procedure name. Else, you can also set the procedure name. Advance section will be covering those details. 
 ***
 
 
