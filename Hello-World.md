@@ -38,7 +38,11 @@ public class SpHelloWorld : StoredProcedureManager<SpHelloWorldParams>
         configuration.Input.Maps(v => v.MyMessage).Out();
     }
 }
-``` 
+```
+***
+Note: As long as the class name "SpHelloWorld" matches with the stored procedure name, there is no need to set the procedure name. Else, you can also set the entire connection string or the name by which it will be picked up from .config files. Advance section will be covering those details. 
+***
+
 
 5. Thats it then. You are good to go. Whenever and wherever you need to call the stored procedure, just call it's Execute method and it will take care of everything for you.
 ```sh
