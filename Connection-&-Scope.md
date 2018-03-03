@@ -2,7 +2,7 @@
 
 ##### 1. [Connection scope](#1-connection-scope-1)
 ##### 2. [Connection by connection string name](#2-connection-by-connection-string-name-1)
-##### 3. [Connection by connection string](#connection-by-connection-string)
+##### 3. [Connection by connection string](#3-connection-by-connection-string-1)
 
 ***
 
