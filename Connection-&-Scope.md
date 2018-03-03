@@ -83,7 +83,7 @@ To control connection scope here are option that are available in the released v
     SpHelloWorld sp = new SpHelloWorld();
       using (ConnectionScope scope = new ConnectionScope(ConnectionScopeTypes.CloseAfterEachExecution))
     {
-    	sp.Execute(param1, scope); // Initlizes & Opens the connection and after this execution it closes the connection
+    	sp.Execute(param1, scope); // Initlizes & Opens the connection and after this execution it closes the connection.
     	sp.Execute(param2, scope); // Re opens the connection again and then after execution it closes the connection.
     	sp.Execute(param3, scope); // Same 
     	sp.Execute(param4, scope); // Same
