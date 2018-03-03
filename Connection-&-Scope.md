@@ -1,4 +1,4 @@
-### Elements of managing Connection 
+### Elements of managing Connection & Scope
 
 ##### 1. [Connection scope](#connection-scope)
 ##### 2. [Connection by connection string name](#connection-by-connection-string-name)
