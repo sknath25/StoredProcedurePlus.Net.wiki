@@ -4,9 +4,9 @@ Just start with the samples provided below to start working stored procedures in
 
 ***
 ## Contents
-1. [Installation](https://github.com/sknath25/StoredProcedurePlus.Net/wiki/Installation)
-2. [Hello World](https://github.com/sknath25/StoredProcedurePlus.Net/wiki/Hello-World)
-3. [Connection & Scope](https://github.com/sknath25/StoredProcedurePlus.Net/wiki/Connection-&-Scope)
+1. [Installation](https://github.com/sknath25/StoredProcedurePlus.Net/wiki/1.-Installation)
+2. [Hello World](https://github.com/sknath25/StoredProcedurePlus.Net/wiki/2.-Hello-World)
+3. [Connection & Scope](https://github.com/sknath25/StoredProcedurePlus.Net/wiki/3.-Connection-&-Scope)
 ***
 
 ## Motivation
