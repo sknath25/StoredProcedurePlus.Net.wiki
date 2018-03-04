@@ -7,6 +7,7 @@ Just start with the samples provided below to start working stored procedures in
 1. [Installation](https://github.com/sknath25/StoredProcedurePlus.Net/wiki/1.-Installation)
 2. [Hello World](https://github.com/sknath25/StoredProcedurePlus.Net/wiki/2.-Hello-World)
 3. [Connection & Scope](https://github.com/sknath25/StoredProcedurePlus.Net/wiki/3.-Connection-&-Scope)
+4. [Validations & Filters](https://github.com/sknath25/StoredProcedurePlus.Net/wiki/4.-Validations-&-Filters)
 ***
 
 ## Motivation
